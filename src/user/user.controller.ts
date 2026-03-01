@@ -1,6 +1,7 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { BadRequestException, Controller, Get, Param } from '@nestjs/common';
 import { UserService } from './user.service';
 import { GetUserParamDto } from './user-dtos/get-user-param.dto';
+// import { CreateUserDto } from './user-dtos/create-user.dto';
 
 @Controller('user')
 export class UserController {
@@ -8,12 +9,13 @@ export class UserController {
 
   @Get()
   getUsers() {
-    console.log('TEST!!!');
+    throw new BadRequestException();
   }
 
   @Get(':id')
   async getUser(@Param() param: GetUserParamDto) {
-    console.log('user:id route');
     return await this.userService.findOneBy({ id: param.id });
   }
+
+  // async create(createUserDto: CreateUserDto) {}
 }

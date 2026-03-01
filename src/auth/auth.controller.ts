@@ -1,0 +1,21 @@
+import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import { AuthService } from './auth.service';
+import { SignInDto } from './auth-dtos/signin.dto';
+import { RefreshTokenDto } from './auth-dtos/refresh-token.dto';
+
+@Controller('auth')
+export class AuthController {
+  constructor(private readonly authService: AuthService) {}
+
+  @HttpCode(HttpStatus.OK)
+  @Post('sign-in')
+  // @Auth(AuthType.None)
+  async signIn(@Body() signInDto: SignInDto) {
+    return await this.authService.signIn(signInDto);
+  }
+
+  @Post('refresh')
+  async refreshTokes(@Body() refreshTokenDto: RefreshTokenDto) {
+    return await this.authService.refreshTokes(refreshTokenDto);
+  }
+}

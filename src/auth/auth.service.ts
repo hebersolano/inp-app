@@ -23,6 +23,10 @@ export class AuthService {
     private readonly tokenProvider: TokenProvider,
   ) {}
 
+  /**
+   * Authenticate user by credentials: email and password
+   * @param signInDto
+   */
   async signIn(signInDto: SignInDto) {
     // find the user using email
     const user = await this.usersService.findOneBy({ email: signInDto.email });

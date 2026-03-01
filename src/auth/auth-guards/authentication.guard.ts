@@ -1,0 +1,33 @@
+import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
+import { AuthType } from '../auth-enums/auth-type.enum';
+import { AccessTokenGuard } from './access-token.guard';
+import { AuthTypeGuardMap } from '../auth-interfaces/auth-type-guard-map.type';
+
+@Injectable()
+export class AuthenticationGuard implements CanActivate {
+  private readonly authTypeGuardMap: AuthTypeGuardMap | object = {};
+  private static readonly defaultAuthType = AuthType.Bearer;
+
+  constructor(
+    private readonly reflector: Reflector,
+    private readonly accessTokenGuard: AccessTokenGuard,
+  ) {
+    this.authTypeGuardMap[AuthType.Bearer] = this.accessTokenGuard;
+    this.authTypeGuardMap[AuthType.None] = {
+      canActivate: () => true,
+    };
+  }
+
+  async canActivate(context: ExecutionContext): Promise<boolean> {
+    // authType metadata from the reflect class
+    let authType: AuthType | undefined;
+    authType = this.reflector.getAllAndOverride<AuthType | undefined>(
+      'authType',
+      [context.getHandler(), context.getClass()],
+    );
+
+    if (!authType) authType = AuthenticationGuard.defaultAuthType;
+    return await this.authTypeGuardMap[authType].canActivate(context);
+  }
+}

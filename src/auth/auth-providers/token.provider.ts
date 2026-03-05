@@ -1,19 +1,16 @@
 import {
-  Inject,
   Injectable,
   InternalServerErrorException,
   UnauthorizedException,
 } from '@nestjs/common';
-import { ConfigType } from '@nestjs/config';
+import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
-import jwtConfig from 'src/config/jwt.config';
 import { User } from 'src/user/user-entities/user.entity';
 
 @Injectable()
 export class TokenProvider {
   constructor(
-    @Inject(jwtConfig.KEY)
-    private readonly jwtConfiguration: ConfigType<typeof jwtConfig>,
+    private readonly configService: ConfigService,
 
     private readonly jwtService: JwtService,
   ) {}
@@ -26,7 +23,7 @@ export class TokenProvider {
   async verifyToken<T extends object>(token: string): Promise<T> {
     try {
       return await this.jwtService.verifyAsync<T>(token, {
-        secret: this.jwtConfiguration.secret,
+        secret: this.configService.get<string>('jwt.secret'),
       });
     } catch {
       throw new UnauthorizedException();
@@ -46,13 +43,20 @@ export class TokenProvider {
   }
 
   private async generateAccessToken(user: User) {
-    return await this.signToken(user.id, this.jwtConfiguration.ttl, {
-      email: user.email,
-    });
+    return await this.signToken(
+      user.id,
+      this.configService.get<number>('jwt.ttl'),
+      {
+        email: user.email,
+      },
+    );
   }
 
   private async generateRefreshToken(user: User) {
-    return await this.signToken(user.id, this.jwtConfiguration.refreshTtl);
+    return await this.signToken(
+      user.id,
+      this.configService.get<number>('jwt.refreshTtl'),
+    );
   }
 
   /**
@@ -74,7 +78,7 @@ export class TokenProvider {
           ...payload,
         },
         {
-          secret: this.jwtConfiguration.secret,
+          secret: this.configService.get<string>('jwt.secret'),
         },
       );
 

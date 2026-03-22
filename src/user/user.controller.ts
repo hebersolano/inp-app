@@ -22,6 +22,11 @@ export class UserController {
     throw new BadRequestException();
   }
 
+  /**
+   * Get user by id parameter
+   * @param param
+   * @returns User
+   */
   @Get(':id')
   async getUser(@Param() param: GetUserParamDto) {
     return await this.userService.findOneBy({ id: param.id });

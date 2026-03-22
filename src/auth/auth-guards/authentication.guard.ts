@@ -6,16 +6,18 @@ import { AuthTypeGuardMap } from '../auth-interfaces/auth-type-guard-map.type';
 
 @Injectable()
 export class AuthenticationGuard implements CanActivate {
-  private readonly authTypeGuardMap: AuthTypeGuardMap | object = {};
   private static readonly defaultAuthType = AuthType.Bearer;
+  private readonly authTypeGuardMap: AuthTypeGuardMap;
 
   constructor(
     private readonly reflector: Reflector,
     private readonly accessTokenGuard: AccessTokenGuard,
   ) {
-    this.authTypeGuardMap[AuthType.Bearer] = this.accessTokenGuard;
-    this.authTypeGuardMap[AuthType.None] = {
-      canActivate: () => true,
+    this.authTypeGuardMap = {
+      [AuthType.Bearer]: this.accessTokenGuard,
+      [AuthType.None]: {
+        canActivate: () => true,
+      },
     };
   }
 

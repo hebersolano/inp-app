@@ -14,6 +14,7 @@ import envValidation from './config/env.validation';
 import databaseConfig from './config/database.config';
 import { AuthenticationGuard } from './auth/auth-guards/authentication.guard';
 import { AccessTokenGuard } from './auth/auth-guards/access-token.guard';
+import { PplModule } from './ppl/ppl.module';
 import jwtConfig from './config/jwt.config';
 
 const ENV = process.env.NODE_ENV;
@@ -30,6 +31,7 @@ const ENV = process.env.NODE_ENV;
     TypeOrmModule.forRootAsync(typeOrmOptions),
     UserModule,
     AuthModule,
+    PplModule,
   ],
   controllers: [AppController],
   providers: [

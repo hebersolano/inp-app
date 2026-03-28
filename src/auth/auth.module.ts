@@ -22,5 +22,6 @@ import { TokenProvider } from './auth-providers/token.provider';
     // resolve circular dependencies
     forwardRef(() => UserModule),
   ],
+  exports: [HashingProvider],
 })
 export class AuthModule {}

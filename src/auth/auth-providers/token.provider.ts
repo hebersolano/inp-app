@@ -68,7 +68,7 @@ export class TokenProvider {
    */
   private async signToken<T>(
     userId: number,
-    expiresIn: string | number | undefined,
+    expiresIn: number | undefined,
     payload?: T,
   ) {
     try {
@@ -77,9 +77,7 @@ export class TokenProvider {
           uid: userId,
           ...payload,
         },
-        {
-          secret: this.configService.get<string>('jwt.secret'),
-        },
+        { secret: this.configService.get<string>('jwt.secret'), expiresIn },
       );
 
       return token;

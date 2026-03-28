@@ -1,4 +1,4 @@
-import { Exclude } from 'class-transformer';
+import { Exclude, Transform } from 'class-transformer';
 import {
   IsEmail,
   IsNotEmpty,
@@ -7,26 +7,39 @@ import {
   Matches,
 } from 'class-validator';
 
+function transFn({ value }) {
+  return String(value).trim().toLocaleLowerCase();
+}
+
 export class CreateUserDto {
-  @Length(3, 96)
+  @Length(3, 50)
   @IsNotEmpty()
-  firstName: string;
+  primerNombre: string;
 
-  @Length(1, 96)
+  @Length(1, 50)
   @IsOptional()
-  lastName?: string;
+  segundoNombre?: string;
 
+  @Length(3, 50)
+  @IsNotEmpty()
+  primerApellido: string;
+
+  @Length(1, 50)
+  @IsOptional()
+  segundoApellido?: string;
+
+  @Transform(transFn)
   @IsEmail()
-  @Length(1, 96)
+  @Length(1, 254)
   @IsNotEmpty()
   email: string;
 
   @Exclude({ toPlainOnly: true })
   @Matches(/^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/, {
     message:
-      'Minimum eight characters, at least one letter, one number and one special character',
+      '8 caracteres mínimos requeridos, al menos una letra, un numero y un carácter especial',
   })
-  @Length(8, 96)
+  @Length(8, 50)
   @IsNotEmpty()
   password: string;
 }

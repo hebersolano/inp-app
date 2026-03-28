@@ -7,14 +7,16 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { FindOptionsWhere, Repository } from 'typeorm';
 
 import { User } from './user-entities/user.entity';
-import { UserFindByQuery } from './user-types/find-by-query.type';
+import { UserFindByQuery } from './user-types/user-find-by-query.type';
 import { CreateUserDto } from './user-dtos/create-user.dto';
+import { HashingProvider } from 'src/auth/auth-providers/hashing.provider';
 
 @Injectable()
 export class UserService {
   constructor(
     @InjectRepository(User)
     private userRepository: Repository<User>,
+    private readonly hashingProvider: HashingProvider,
   ) {}
 
   async findOneBy(where: FindOptionsWhere<UserFindByQuery>): Promise<User> {
@@ -45,9 +47,9 @@ export class UserService {
     if (userExists) throw new BadRequestException('User already exists');
 
     // Create a new user
-    // createUserDto.password = await this.hashingProvider.hashPassword(
-    //   createUserDto.password,
-    // );
+    createUserDto.password = await this.hashingProvider.hashPassword(
+      createUserDto.password,
+    );
 
     try {
       let newUser = this.userRepository.create(createUserDto);

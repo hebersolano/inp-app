@@ -6,23 +6,37 @@ export class User {
   @PrimaryGeneratedColumn()
   id: number;
 
+  // DATOS PERSONALES
   @Column({
     type: 'varchar',
     length: 96,
     nullable: false,
   })
-  firstName: string;
+  primerNombre: string;
 
   @Column({
     type: 'varchar',
     length: 96,
     nullable: true,
   })
-  lastName?: string;
+  segundoNombre?: string;
 
   @Column({
     type: 'varchar',
     length: 96,
+    nullable: false,
+  })
+  primerApellido: string;
+
+  @Column({
+    type: 'varchar',
+    length: 96,
+    nullable: true,
+  })
+  segundoApellido?: string;
+
+  @Column({
+    type: 'varchar',
     nullable: false,
     unique: true,
   })
@@ -32,7 +46,7 @@ export class User {
   @Column({
     type: 'varchar',
     length: 96,
-    nullable: true,
+    nullable: false,
   })
-  password?: string;
+  password: string;
 }

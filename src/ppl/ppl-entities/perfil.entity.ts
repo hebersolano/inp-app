@@ -6,15 +6,15 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { Ppl } from './ppl.entity';
+import { PPL } from './ppl.entity';
 
 @Entity()
 export class Perfil {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @OneToOne(() => Ppl, (ppl) => ppl.perfil)
-  ppl: Ppl;
+  @OneToOne(() => PPL, (ppl) => ppl.perfil)
+  ppl: PPL;
 
   @Column({ type: 'text' })
   perfilIzquierdo: string;

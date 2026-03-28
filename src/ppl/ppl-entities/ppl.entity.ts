@@ -12,7 +12,7 @@ import { IsDateString, MaxDate } from 'class-validator';
 import { Perfil } from './perfil.entity';
 
 @Entity()
-export class Ppl {
+export class PPL {
   @PrimaryGeneratedColumn()
   id: number;
 
@@ -22,35 +22,35 @@ export class Ppl {
   // DATOS PERSONALES
   @Column({
     type: 'varchar',
-    length: 96,
+    length: 50,
     nullable: false,
   })
   primerNombre: string;
 
   @Column({
     type: 'varchar',
-    length: 96,
+    length: 50,
     nullable: true,
   })
   segundoNombre?: string;
 
   @Column({
     type: 'varchar',
-    length: 96,
+    length: 50,
     nullable: false,
   })
   primerApellido: string;
 
   @Column({
     type: 'varchar',
-    length: 96,
+    length: 50,
     nullable: true,
   })
   segundoApellido?: string;
 
   @Column({
     type: 'varchar',
-    length: 96,
+    length: 50,
     nullable: true,
   })
   alias?: string;
